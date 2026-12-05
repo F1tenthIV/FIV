@@ -17,9 +17,13 @@ ros2 run fiv_teleop wasd_teleop
 
 `W` selects forward, `S` reverse, `A`/`D` select full left/right steering,
 `X` centers steering, Space stops, and `Q` quits. Commands persist until
-changed. The keyboard node publishes continuously to `/manual/drive`; quitting
-sends a stop, and the guard stops on stale input. Configure keyboard limits
-with `-p max_speed:=...` and `-p max_steering_angle:=...`.
+changed. The keyboard speed limit defaults to 1.5 m/s. Speed ramps at
+1.5 m/s², braking at 1.5 m/s², and steering at 1.2 rad/s by default to avoid
+abrupt motion. The keyboard node publishes at 50 Hz to `/manual/drive`; the
+guard publishes at 50 Hz to `/drive`. Quitting sends a stop, and the guard
+stops on stale input. Configure keyboard limits with
+`-p max_speed:=...`, `-p max_steering_angle:=...`, `-p max_acceleration:=...`,
+`-p max_deceleration:=...`, and `-p max_steering_rate:=...`.
 
 Reverse is disabled by default in the guard. Simulation may enable it using
 `-p allow_reverse:=true`; do not enable reverse on physical hardware without

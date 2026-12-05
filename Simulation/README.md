@@ -128,9 +128,12 @@ that terminal (not the RViz window) while driving. Use `W` to drive forward,
 `S` to reverse, `A`/`D` to steer left/right, `X` to straighten the wheels,
 Space to stop, and `Q` to quit. Commands persist until another key is pressed;
 quitting sends a stop, and the gateway also stops if manual messages go stale.
-The manual node defaults to 0.25 m/s and 0.30 rad; adjust with
-`-p max_speed:=...` and `-p max_steering_angle:=...` if desired. Keep only one
-command source active at a time.
+The manual node defaults to 1.5 m/s and 0.30 rad; adjust with
+`-p max_speed:=...` and `-p max_steering_angle:=...` if desired. Speed ramps
+at 1.5 m/s², braking at 1.5 m/s², and steering at 1.2 rad/s by default, with
+the teleop and gateway publishing at 50 Hz. These limits can be adjusted with
+`-p max_acceleration:=...`, `-p max_deceleration:=...`, and
+`-p max_steering_rate:=...`. Keep only one command source active at a time.
 
 ### Autonomous Follow the Gap
 

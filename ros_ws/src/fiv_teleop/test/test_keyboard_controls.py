@@ -1,7 +1,10 @@
+import pytest
+
 from fiv_teleop.keyboard_controls import (
     STOP,
     DriveCommand,
     command_for_key,
+    slew_command,
 )
 
 
@@ -30,3 +33,44 @@ def test_unrecognized_key_leaves_command_unchanged():
     command = DriveCommand(speed=0.5, steering_angle=0.3)
 
     assert command_for_key('z', 0.5, 0.3, command) == command
+
+
+def test_slew_command_ramps_speed_and_steering():
+    command = slew_command(
+        STOP,
+        DriveCommand(speed=0.25, steering_angle=0.30),
+        0.1,
+        max_acceleration=0.8,
+        max_deceleration=1.5,
+        max_steering_rate=1.2,
+    )
+
+    assert command.speed == pytest.approx(0.08)
+    assert command.steering_angle == pytest.approx(0.12)
+
+
+def test_slew_command_decelerates_before_reversing():
+    command = slew_command(
+        DriveCommand(speed=0.2, steering_angle=0.1),
+        DriveCommand(speed=-0.2, steering_angle=-0.1),
+        0.1,
+        max_acceleration=0.8,
+        max_deceleration=1.5,
+        max_steering_rate=1.2,
+    )
+
+    assert command.speed == pytest.approx(0.05)
+    assert command.steering_angle == pytest.approx(-0.02)
+
+
+def test_slew_command_does_not_change_with_nonpositive_elapsed_time():
+    command = DriveCommand(speed=0.2, steering_angle=0.1)
+
+    assert slew_command(
+        command,
+        STOP,
+        0.0,
+        max_acceleration=0.8,
+        max_deceleration=1.5,
+        max_steering_rate=1.2,
+    ) == command

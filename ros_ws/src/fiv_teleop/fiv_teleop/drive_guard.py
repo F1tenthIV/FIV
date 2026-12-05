@@ -80,7 +80,7 @@ class DriveGuard(Node):
             self._on_command,
             10,
         )
-        self.create_timer(0.05, self._publish_if_fresh)
+        self.create_timer(0.02, self._publish_if_fresh)
         self.get_logger().info(
             'Manual drive guard ready: bounded commands on /manual/drive '
             'are forwarded to /drive; stale input stops'
