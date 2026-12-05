@@ -7,6 +7,24 @@ commands stop for 0.5 seconds, it repeatedly publishes zero-speed commands
 until fresh input arrives. These software limits are not a physical emergency
 stop and do not replace the VESC's verified current/voltage limits.
 
+## WASD keyboard control
+
+Run the keyboard node in an interactive terminal after starting the guard:
+
+```bash
+ros2 run fiv_teleop wasd_teleop
+```
+
+`W` selects forward, `S` reverse, `A`/`D` select full left/right steering,
+`X` centers steering, Space stops, and `Q` quits. Commands persist until
+changed. The keyboard node publishes continuously to `/manual/drive`; quitting
+sends a stop, and the guard stops on stale input. Configure keyboard limits
+with `-p max_speed:=...` and `-p max_steering_angle:=...`.
+
+Reverse is disabled by default in the guard. Simulation may enable it using
+`-p allow_reverse:=true`; do not enable reverse on physical hardware without
+reviewing the vehicle's safety requirements.
+
 ## Run
 
 Build the package, then start the drive guard:

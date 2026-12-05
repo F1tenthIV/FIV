@@ -15,12 +15,13 @@ setup(
     zip_safe=True,
     maintainer='FIV Team',
     maintainer_email='fiv-team@example.com',
-    description='Bounded manual Ackermann command gateway for FIV.',
+    description='Bounded WASD teleop and Ackermann command gateway for FIV.',
     license='MIT',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
             'drive_guard = fiv_teleop.drive_guard:main',
+            'wasd_teleop = fiv_teleop.wasd_teleop:main',
         ],
     },
 )

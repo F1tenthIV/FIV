@@ -24,8 +24,8 @@ Implemented packages:
   consumes `/scan` and publishes `/drive`.
 - `fiv_lidar_bringup`: UST-10LX Ethernet driver setup on
   `Lidar-Camera-System`; configure the sensor address before use.
-- `fiv_teleop`: bounded manual commands on `Algorithms`; clamps speed and
-  steering and repeatedly publishes zero while input is stale.
+- `fiv_teleop`: bounded manual commands on `/manual/drive`, including WASD
+  terminal control; stale input stops the car.
 - `fiv_motor_control`: landing area on `Motor-Control`. A hardware gateway is
   not enabled until the exact VESC, motor, steering, and power configuration
   are confirmed.
@@ -62,12 +62,15 @@ shareable version.
    docker compose -f Simulation/compose.humble.yaml up --build -d
    ```
 
-3. Open `http://localhost:8080/vnc.html` and connect. For simulator and
+3. Open `http://localhost:8080/vnc.html` and connect. Launch
+   `fiv_simulation circular_sim.launch.py` for the circular racetrack. For simulator and
    workspace commands, follow [Simulation/README.md](Simulation/README.md).
 4. Add FIV packages under `ros_ws/src/`, then build them in the running
    container as described in [ros_ws/README.md](ros_ws/README.md).
-5. To try the driving controller, run the Follow the Gap node after the
-   simulator bridge is publishing `/scan`; it sends commands on `/drive`.
+5. To drive manually or autonomously, follow the complete runbook in
+   [Simulation/README.md](Simulation/README.md). Manual and autonomous control
+   share one guarded `/drive` gateway; stop one source before starting the
+   other.
 
 ## Team workflow
 

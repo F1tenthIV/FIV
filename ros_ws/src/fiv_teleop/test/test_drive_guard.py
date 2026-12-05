@@ -18,6 +18,12 @@ def test_reverse_is_disabled():
     assert command.speed == 0.0
 
 
+def test_reverse_can_be_enabled_for_simulation():
+    command = limit_command(-1.0, 0.0, 0.25, 0.3, allow_reverse=True)
+
+    assert command.speed == -0.25
+
+
 @pytest.mark.parametrize(
     'speed,steering',
     [

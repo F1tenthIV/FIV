@@ -11,9 +11,9 @@ Python or container setup.
 ```text
 F1TENTH Gym ROS bridge                 FIV ROS 2 packages
   /scan  ----------------------------> fiv_gap_follow
-  /ego_racecar/odom ------------------> future state estimator / controller
-  /map   ----------------------------> future map-based planner
-  /drive <---------------------------- fiv_gap_follow
+                                        fiv_gap_follow -> /manual/drive
+  WASD keyboard ----------------------> /manual/drive -> fiv_teleop guard
+  /drive <--------------------------------------- guard
 ```
 
 The bridge's published topics include `/scan`, `/ego_racecar/odom`, and `/map`.
@@ -21,6 +21,10 @@ For one-car simulation it subscribes to `/drive` using
 `ackermann_msgs/msg/AckermannDriveStamped`. In two-car mode, the opponent
 interfaces include `/opp_scan` and `/opp_drive`. Confirm names and message
 types against the simulator's active configuration before wiring a node.
+Run either WASD or Follow the Gap as the sole publisher to `/manual/drive`.
+The guard is the sole publisher to `/drive` and applies speed/steering limits
+and a stale-command stop. The current F1TENTH Gym simulator does not publish
+stereo images; see [the camera guide](camera.md).
 
 ## Package responsibilities
 
@@ -36,8 +40,9 @@ types against the simulator's active configuration before wiring a node.
   steps.
 - **`fiv_interfaces`** is for custom messages/services only when standard
   messages (such as `LaserScan` and `AckermannDriveStamped`) are insufficient.
-- **`fiv_teleop`** can provide manual control and test utilities; it must not
-  silently compete with an autonomous node for the drive topic.
+- **`fiv_teleop`** provides the command guard and WASD input. Ensure only one
+  command source is active on `/manual/drive`; the guard is the only publisher
+  to `/drive`.
 
 Put each package under `ros_ws/src/<package_name>`. Keep algorithm-specific
 parameters with that algorithm; put shared launch configuration in

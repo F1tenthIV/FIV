@@ -20,7 +20,7 @@ class GapFollowNode(Node):
         self.declare_parameter('front_fov_degrees', 180.0)
         self.declare_parameter('safety_bubble_radius_m', 0.35)
         self.declare_parameter('min_gap_range_m', 0.8)
-        self.declare_parameter('max_range_m', 5.0)
+        self.declare_parameter('max_range_m', 10.0)
         self.declare_parameter('scan_timeout_sec', 0.5)
 
         self._config = GapFollowConfig(

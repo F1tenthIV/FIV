@@ -2,7 +2,7 @@
 <package format="3">
   <name>fiv_teleop</name>
   <version>0.1.0</version>
-  <description>Bounded manual Ackermann command gateway for FIV.</description>
+  <description>Bounded WASD teleop and Ackermann command gateway for FIV.</description>
   <maintainer email="fiv-team@example.com">FIV Team</maintainer>
   <license>MIT</license>
 

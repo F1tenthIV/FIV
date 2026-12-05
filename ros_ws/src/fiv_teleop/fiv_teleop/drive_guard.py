@@ -21,6 +21,7 @@ def limit_command(
     steering_angle,
     max_speed,
     max_steering_angle,
+    allow_reverse=False,
 ):
     values = (speed, steering_angle, max_speed, max_steering_angle)
     if (
@@ -30,7 +31,8 @@ def limit_command(
     ):
         return STOP
 
-    bounded_speed = max(0.0, min(speed, max_speed))
+    minimum_speed = -max_speed if allow_reverse else 0.0
+    bounded_speed = max(minimum_speed, min(speed, max_speed))
     bounded_steering = max(
         -max_steering_angle,
         min(steering_angle, max_steering_angle),
@@ -45,12 +47,14 @@ class DriveGuard(Node):
         self.declare_parameter('output_topic', '/drive')
         self.declare_parameter('max_speed', 0.25)
         self.declare_parameter('max_steering_angle', 0.30)
+        self.declare_parameter('allow_reverse', False)
         self.declare_parameter('command_timeout_sec', 0.5)
 
         self._max_speed = float(self.get_parameter('max_speed').value)
         self._max_steering_angle = float(
             self.get_parameter('max_steering_angle').value
         )
+        self._allow_reverse = bool(self.get_parameter('allow_reverse').value)
         self._timeout = float(self.get_parameter('command_timeout_sec').value)
         if (
             not math.isfinite(self._timeout)
@@ -88,6 +92,7 @@ class DriveGuard(Node):
             float(message.drive.steering_angle),
             self._max_speed,
             self._max_steering_angle,
+            self._allow_reverse,
         )
         self._last_command_time = time.monotonic()
         self._stop_sent = False

@@ -11,7 +11,7 @@ class GapFollowConfig:
     front_fov_degrees: float = 180.0
     safety_bubble_radius_m: float = 0.35
     min_gap_range_m: float = 0.8
-    max_range_m: float = 5.0
+    max_range_m: float = 10.0
 
 
 @dataclass(frozen=True)

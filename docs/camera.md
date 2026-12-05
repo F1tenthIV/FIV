@@ -5,6 +5,12 @@ synchronized side-by-side video recorder. A camera driver is a separate
 dependency; choose one that publishes the ROS image and camera calibration
 topics below.
 
+This pipeline currently supports a real ROS camera driver, not a simulated
+camera: F1TENTH Gym renders a 2D map and publishes LiDAR/odometry, with no
+stereo image topic. It also does not fuse camera output into the Follow the Gap
+drive command. Confirm the exact Orbbec model and its ROS 2 Humble driver,
+topic names, and calibration before connecting hardware.
+
 ## Required camera topics
 
 The default launch expects a driver to publish:
