@@ -13,6 +13,7 @@ FIV/
 │   └── f1tenth_gym/      # Upstream Gym dependency submodule
 ├── docs/             # Architecture and team workflow
 │   └── hardware/     # Jetson, LiDAR, camera, motor and demo roadmap
+├── demo_code/        # Non-actuating Jetson-to-Pico serial bench prototype
 ├── ros_ws/           # Our ROS 2 colcon workspace
 │   └── src/          # FIV ROS 2 packages
 └── GitFlow.png
@@ -48,7 +49,8 @@ Orin Nano runbook are in
 [docs/hardware/](docs/hardware/README.md); see the
 [deliverables plan](docs/hardware/deliverables.md) for the full checklists and
 [the generated PDF](docs/hardware/FIV_Hardware_Integration_Plan.pdf) for a
-shareable version.
+shareable version. The non-actuating Pico serial bench prototype is in
+[demo_code/](demo_code/README.md).
 
 ## Getting started
 
